@@ -2,7 +2,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative px-8 md:px-16 py-[10rem] text-center overflow-hidden"
+      className="relative px-4 md:px-16 py-[10rem] text-center overflow-hidden"
     >
       {/* Radial glow */}
       <div

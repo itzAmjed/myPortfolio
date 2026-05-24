@@ -2,7 +2,7 @@ import { stack } from '../data/projects';
 
 export default function About() {
   return (
-    <section id="about" className="px-8 md:px-16 py-30">
+    <section id="about" className="px-4 md:px-16 py-30">
       <div className="section-label">About</div>
       <h2 className="section-title">
         Who I <em>am</em>

@@ -86,3 +86,56 @@
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 }
+
+/* ── Projects grid — mirrors the original HTML media query exactly ── */
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  background-color: #2a1820;
+  border: 1px solid #2a1820;
+}
+
+.project-card {
+  background-color: #110b0e;
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+}
+
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  height: 2px;
+  width: 0;
+  background: #c0243f;
+  transition: width 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.project-card:hover::before { width: 100%; }
+.project-card:hover { background-color: #1a1015; }
+
+/* Featured — full width, stacked on mobile */
+.project-card.featured {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+/* Desktop — two columns */
+@media (min-width: 768px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .project-card {
+    padding: 2.5rem;
+  }
+
+  .project-card.featured {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+}

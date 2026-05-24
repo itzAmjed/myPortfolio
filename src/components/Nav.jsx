@@ -12,7 +12,7 @@ export default function Nav() {
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-[100] flex justify-between items-center
-                  px-16 py-6 transition-all duration-400
+                  px-4 md:px-16 transition-all duration-400
                   ${scrolled ? 'bg-goth-bg/90 border-b border-goth-line backdrop-blur-md' : 'border-b border-transparent'}`}
     >
       <a href="#home" className="font-serif font-light tracking-[0.15em] text-goth-text no-underline text-lg">
