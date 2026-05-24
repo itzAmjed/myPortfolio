@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&family=Outfit:wght@200;300;400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #0a0608;
+  }
+
+  body {
+    @apply bg-goth-bg text-goth-text font-sans font-light overflow-x-hidden;
+    cursor: none;
+  }
+
+  body::before {
+    content: '';
+    @apply fixed inset-0 pointer-events-none z-[1000];
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.35;
+  }
+}
+
+@layer components {
+  .reveal {
+    @apply opacity-0 translate-y-6;
+    transition: opacity 0.7s cubic-bezier(0.23, 1, 0.32, 1),
+                transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .reveal.visible {
+    @apply opacity-100 translate-y-0;
+  }
+
+  .section-label {
+    @apply font-mono text-2xs tracking-widest3 uppercase text-goth-red-glow mb-3
+           flex items-center gap-4;
+  }
+  .section-label::after {
+    content: '';
+    @apply block h-px max-w-[8rem] flex-1;
+    background: linear-gradient(to right, #3d2030, transparent);
+  }
+
+  .section-title {
+    @apply font-serif font-light leading-[1.1] text-goth-cream-soft mb-16;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+  }
+  .section-title em {
+    @apply not-italic text-goth-red-glow;
+  }
+
+  .btn-primary {
+    @apply px-8 py-3 bg-goth-red text-[#f0d8dc] font-mono text-2xs tracking-widest
+           uppercase border border-goth-red-glow no-underline inline-block
+           transition-all duration-200
+           hover:bg-goth-red-glow hover:-translate-y-0.5 hover:shadow-red-glow
+           active:translate-y-0 active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply px-8 py-3 bg-transparent text-goth-text-dim font-mono text-2xs tracking-widest
+           uppercase border border-goth-line2 no-underline inline-block
+           transition-all duration-200
+           hover:border-goth-red hover:text-goth-text hover:-translate-y-0.5
+           active:translate-y-0 active:scale-[0.98];
+  }
+
+  .tag {
+    @apply px-3 py-1 border border-goth-line2 font-mono text-2xs tracking-widest
+           text-goth-text-dim uppercase transition-all duration-200;
+  }
+
+  .stack-item {
+    @apply flex items-center justify-between px-5 py-4
+           border-b border-goth-line transition-colors duration-200
+           hover:bg-goth-red-faint;
+  }
+  .stack-item:last-child { @apply border-b-0; }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
